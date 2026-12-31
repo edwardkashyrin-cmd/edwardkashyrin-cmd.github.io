@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build
+      - run: npm run build -- -- base:./
       - name: Add Kindle Error Logger
         run: |
           OUT_DIR=$( [ -d "dist" ] && echo "dist" || echo "build" )
@@ -38,3 +38,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        
