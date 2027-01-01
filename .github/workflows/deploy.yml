@@ -18,16 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build -- --base=./
+      - name: Generate dev signing key and build
+        run: |
+          node tools/keygen.mjs
+          node tools/build.mjs --dev
       - name: Add Kindle Error Logger
         run: |
-          OUT_DIR=$( [ -d "dist" ] && echo "dist" || echo "build" )
-          sed -i 's|<head>|<head><script>window.addEventListener("error",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>ERROR: "+e.message+" ("+e.lineno+")</pre>"});window.addEventListener("unhandledrejection",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>PROMISE: "+(e.reason&&e.reason.stack?e.reason.stack:e.reason)+"</pre>"});</script>|' "$OUT_DIR/index.html"
-          echo "$OUT_DIR" > .out_dir
+          sed -i 's|<head>|<head><script>window.addEventListener("error",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>ERROR: "+e.message+" ("+e.lineno+")</pre>"});window.addEventListener("unhandledrejection",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>PROMISE: "+(e.reason&&e.reason.stack?e.reason.stack:e.reason)+"</pre>"});</script>|' dist-dev/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ hashFiles('dist/**') != '' && 'dist' || 'build' }}
+          path: dist-dev
 
   deploy:
     needs: build
@@ -38,4 +38,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-        
