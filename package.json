@@ -1,43 +1,9 @@
-name: Build and Deploy Campfire PWA
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
-      - name: Find output folder and add Kindle logger
-        run: |
-          INDEX_FILE=$(find . -maxdepth 3 -name "index.html" -not -path "./node_modules/*" | head -n 1)
-          OUT_DIR=$(dirname "$INDEX_FILE")
-          echo "Found built site in: $OUT_DIR"
-          sed -i 's|<head>|<head><script>window.addEventListener("error",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>ERROR: "+e.message+" ("+e.lineno+")</pre>"});window.addEventListener("unhandledrejection",function(e){document.body.innerHTML="<pre style=background:#fff;color:#000;padding:10px;white-space:pre-wrap>PROMISE: "+(e.reason&&e.reason.stack?e.reason.stack:e.reason)+"</pre>"});</script>|' "$INDEX_FILE"
-          mkdir -p _site
-          cp -r "$OUT_DIR"/. _site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+{
+  "name": "campfire-firo-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  }
+}
