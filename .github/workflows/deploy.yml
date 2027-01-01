@@ -18,9 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Allow GitHub Pages host and build
+      - name: Allow GitHub Pages subfolder and build
         run: |
-          grep -rl "pwa.buyfiro.app" src/ | xargs sed -i 's/pwa.buyfiro.app/edwardkashyrin-cmd.github.io/g'
+          grep -rl "pwa.buyfiro.app" src/ | xargs sed -i 's|pwa.buyfiro.app|edwardkashyrin-cmd.github.io/campfire-firo-pwa|g'
           node tools/keygen.mjs
           node tools/build.mjs --dev
       - name: Add Kindle Error Logger
