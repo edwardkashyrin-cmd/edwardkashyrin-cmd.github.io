@@ -16,6 +16,7 @@
 // screen. Best effort: a takeover that lands before this file was fetched serves this file too.
 (function () {
   'use strict';
+  return;
   var sw = navigator.serviceWorker;
   if (!sw || window.__campfireLoaderWatch) return;
   var initial = sw.controller ? sw.controller.scriptURL : null;
